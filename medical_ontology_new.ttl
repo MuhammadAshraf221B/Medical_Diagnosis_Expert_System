@@ -1,0 +1,379 @@
+@prefix : <http://www.example.org/mdes#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:MedicalOntology a owl:Ontology .
+
+# CLASSES
+
+:MedicalEntity a owl:Class .
+
+:Patient a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+:AdultPatient a owl:Class ;
+    rdfs:subClassOf :Patient .
+
+:ElderlyPatient a owl:Class ;
+    rdfs:subClassOf :Patient .
+
+:Symptom a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+:RespiratorySymptom a owl:Class ;
+    rdfs:subClassOf :Symptom .
+
+:CardiovascularSymptom a owl:Class ;
+    rdfs:subClassOf :Symptom .
+
+:GastrointestinalSymptom a owl:Class ;
+    rdfs:subClassOf :Symptom .
+
+:NeurologicalSymptom a owl:Class ;
+    rdfs:subClassOf :Symptom .
+
+:SystemicSymptom a owl:Class ;
+    rdfs:subClassOf :Symptom .
+
+:VitalSign a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+:LaboratoryResult a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+:Disease a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+:RespiratoryDisease a owl:Class ;
+    rdfs:subClassOf :Disease .
+
+:CardiovascularDisease a owl:Class ;
+    rdfs:subClassOf :Disease .
+
+:EndocrineDisease a owl:Class ;
+    rdfs:subClassOf :Disease .
+
+:GastrointestinalDisease a owl:Class ;
+    rdfs:subClassOf :Disease .
+
+:InfectiousDisease a owl:Class ;
+    rdfs:subClassOf :Disease .
+
+:DiagnosticConclusion a owl:Class .
+
+:TreatmentRecommendation a owl:Class .
+
+:EscalationAlert a owl:Class ;
+    rdfs:subClassOf :TreatmentRecommendation .
+
+:PharmacologicalTreatment a owl:Class ;
+    rdfs:subClassOf :TreatmentRecommendation .
+
+:SymptomCluster a owl:Class ;
+    rdfs:subClassOf :MedicalEntity .
+
+
+# OBJECT PROPERTIES
+
+:hasSymptom a owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :Symptom .
+
+:hasDiagnosis a owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :DiagnosticConclusion .
+
+:suggestsTreatment a owl:ObjectProperty ;
+    rdfs:domain :DiagnosticConclusion ;
+    rdfs:range :TreatmentRecommendation .
+
+:triggersEscalation a owl:ObjectProperty ;
+    rdfs:domain :DiagnosticConclusion ;
+    rdfs:range :EscalationAlert .
+
+:hasLaboratoryResult a owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :LaboratoryResult .
+
+:hasVitalSign a owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :VitalSign .
+
+:classifiesAs a owl:ObjectProperty ;
+    rdfs:domain :SymptomCluster ;
+    rdfs:range :Disease .
+
+:rulesOut a owl:ObjectProperty ;
+    rdfs:domain :DiagnosticConclusion ;
+    rdfs:range :Disease .
+
+:isComorbidWith a owl:ObjectProperty ,
+                    owl:SymmetricProperty ;
+    rdfs:domain :Disease ;
+    rdfs:range :Disease .
+
+:hasRiskFactor a owl:ObjectProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range :MedicalEntity .
+
+:targetsDisease a owl:ObjectProperty ;
+    rdfs:domain :DiagnosticConclusion ;
+    rdfs:range :Disease .
+
+
+# DATA PROPERTIES
+
+:hasAge a owl:DatatypeProperty ;
+    rdfs:domain :Patient ;
+    rdfs:range xsd:integer .
+
+:hasFeverDegree a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
+
+:hasSystolicBP a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+:hasSpO2Value a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
+
+:hasWBCCount a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
+
+:hasGlucoseLevel a owl:DatatypeProperty ;
+    rdfs:range xsd:float .
+
+:hasConfidenceLevel a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+
+# SYMPTOMS
+
+:Symptom_Cough a :RespiratorySymptom .
+:Symptom_Dyspnea a :RespiratorySymptom .
+:Symptom_Fever a :SystemicSymptom .
+
+:Symptom_Headache a :NeurologicalSymptom .
+:Symptom_SevereHeadache a :NeurologicalSymptom .
+:Symptom_NeckStiffness a :NeurologicalSymptom .
+
+:Symptom_ChestPain a :CardiovascularSymptom .
+:Symptom_Palpitations a :CardiovascularSymptom .
+
+:Symptom_Nausea a :GastrointestinalSymptom .
+:Symptom_EpigastricPain a :GastrointestinalSymptom .
+
+:Symptom_BlurredVision a :NeurologicalSymptom .
+:Symptom_Polyuria a :SystemicSymptom .
+:Symptom_Polydipsia a :SystemicSymptom .
+
+
+# DISEASES
+
+:Pneumonia a :RespiratoryDisease .
+:DiabetesMellitusType2 a :EndocrineDisease .
+:BacterialMeningitis a :InfectiousDisease .
+
+
+# DIAGNOSES
+
+:Dx_CAP a :DiagnosticConclusion ;
+    :hasConfidenceLevel "High" ;
+    :suggestsTreatment :Tx_Amoxicillin ;
+    :targetsDisease :Pneumonia .
+
+:Dx_DM2 a :DiagnosticConclusion ;
+    :hasConfidenceLevel "Moderate" ;
+    :targetsDisease :DiabetesMellitusType2 .
+
+:Dx_Meningitis a :DiagnosticConclusion ;
+    :hasConfidenceLevel "High" ;
+    :targetsDisease :BacterialMeningitis ;
+    :triggersEscalation :Alert_StrokeProtocol .
+
+
+# TREATMENTS
+
+:Tx_Amoxicillin a :PharmacologicalTreatment .
+
+
+# ALERTS
+
+:Alert_StrokeProtocol a :EscalationAlert .
+
+
+# DISJOINT CLASSES
+
+:AdultPatient owl:disjointWith :ElderlyPatient .
+
+:RespiratoryDisease owl:disjointWith :CardiovascularDisease .
+
+
+# EQUIVALENT CLASSES
+
+:Pneumonia owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :RespiratoryDisease
+        [ a owl:Restriction ;
+            owl:onProperty :hasSymptom ;
+            owl:someValuesFrom :RespiratorySymptom ]
+    )
+] .
+
+:DiabetesMellitusType2 owl:equivalentClass [
+    a owl:Class ;
+    owl:intersectionOf (
+        :EndocrineDisease
+        [ a owl:Restriction ;
+            owl:onProperty :hasSymptom ;
+            owl:someValuesFrom :SystemicSymptom ]
+    )
+] .
+
+
+# DOMAIN / RANGE (EXPLICIT)
+
+:hasSymptom
+    rdfs:domain :Patient ;
+    rdfs:range :Symptom .
+
+:hasDiagnosis
+    rdfs:domain :Patient ;
+    rdfs:range :DiagnosticConclusion .
+
+:triggersEscalation
+    rdfs:domain :DiagnosticConclusion ;
+    rdfs:range :EscalationAlert .
+
+
+# PATIENTS (25 INSTANCES)
+
+:Patient_001 a :Patient , :AdultPatient ;
+    :hasAge 45 ;
+    :hasSymptom :Symptom_Cough , :Symptom_Dyspnea , :Symptom_Fever ;
+    :hasDiagnosis :Dx_CAP ;
+    :hasSpO2Value 91.0 .
+
+:Patient_002 a :Patient , :ElderlyPatient ;
+    :hasAge 70 ;
+    :hasSymptom :Symptom_Polydipsia , :Symptom_Polyuria , :Symptom_BlurredVision ;
+    :hasDiagnosis :Dx_DM2 ;
+    :hasGlucoseLevel 240.0 .
+
+:Patient_003 a :Patient , :AdultPatient ;
+    :hasAge 35 ;
+    :hasSymptom :Symptom_SevereHeadache , :Symptom_NeckStiffness , :Symptom_Fever ;
+    :hasDiagnosis :Dx_Meningitis ;
+    :hasWBCCount 18.0 .
+
+:Patient_004 a :Patient , :AdultPatient ;
+    :hasAge 50 ;
+    :hasSymptom :Symptom_ChestPain , :Symptom_Dyspnea , :Symptom_Palpitations ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_005 a :Patient , :AdultPatient ;
+    :hasAge 28 ;
+    :hasSymptom :Symptom_Nausea , :Symptom_EpigastricPain ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_006 a :Patient , :AdultPatient ;
+    :hasAge 60 ;
+    :hasSymptom :Symptom_Cough , :Symptom_Fever ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_007 a :Patient , :ElderlyPatient ;
+    :hasAge 72 ;
+    :hasSymptom :Symptom_Dyspnea , :Symptom_Cough ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_008 a :Patient , :AdultPatient ;
+    :hasAge 40 ;
+    :hasSymptom :Symptom_Fever , :Symptom_Cough ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_009 a :Patient , :AdultPatient ;
+    :hasAge 33 ;
+    :hasSymptom :Symptom_Headache , :Symptom_Fever ;
+    :hasDiagnosis :Dx_Meningitis .
+
+:Patient_010 a :Patient , :ElderlyPatient ;
+    :hasAge 68 ;
+    :hasSymptom :Symptom_Fever , :Symptom_Dyspnea , :Symptom_Cough ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_011 a :Patient , :AdultPatient ;
+    :hasAge 29 ;
+    :hasSymptom :Symptom_Cough ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_012 a :Patient , :AdultPatient ;
+    :hasAge 55 ;
+    :hasSymptom :Symptom_ChestPain , :Symptom_Palpitations ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_013 a :Patient , :ElderlyPatient ;
+    :hasAge 75 ;
+    :hasSymptom :Symptom_Polyuria , :Symptom_Polydipsia ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_014 a :Patient , :AdultPatient ;
+    :hasAge 38 ;
+    :hasSymptom :Symptom_Dyspnea ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_015 a :Patient , :AdultPatient ;
+    :hasAge 41 ;
+    :hasSymptom :Symptom_Nausea , :Symptom_EpigastricPain ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_016 a :Patient , :ElderlyPatient ;
+    :hasAge 80 ;
+    :hasSymptom :Symptom_SevereHeadache , :Symptom_NeckStiffness , :Symptom_Fever ;
+    :hasDiagnosis :Dx_Meningitis .
+
+:Patient_017 a :Patient , :AdultPatient ;
+    :hasAge 46 ;
+    :hasSymptom :Symptom_Cough , :Symptom_Dyspnea ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_018 a :Patient , :AdultPatient ;
+    :hasAge 52 ;
+    :hasSymptom :Symptom_Dyspnea , :Symptom_Fever ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_019 a :Patient , :ElderlyPatient ;
+    :hasAge 69 ;
+    :hasSymptom :Symptom_Polydipsia , :Symptom_BlurredVision ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_020 a :Patient , :AdultPatient ;
+    :hasAge 31 ;
+    :hasSymptom :Symptom_SevereHeadache , :Symptom_NeckStiffness ;
+    :hasDiagnosis :Dx_Meningitis .
+
+:Patient_021 a :Patient , :AdultPatient ;
+    :hasAge 44 ;
+    :hasSymptom :Symptom_Cough , :Symptom_Fever , :Symptom_Dyspnea ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_022 a :Patient , :AdultPatient ;
+    :hasAge 37 ;
+    :hasSymptom :Symptom_ChestPain , :Symptom_Palpitations ;
+    :hasDiagnosis :Dx_CAP .
+
+:Patient_023 a :Patient , :ElderlyPatient ;
+    :hasAge 73 ;
+    :hasSymptom :Symptom_Polyuria , :Symptom_BlurredVision ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_024 a :Patient , :AdultPatient ;
+    :hasAge 26 ;
+    :hasSymptom :Symptom_Nausea ;
+    :hasDiagnosis :Dx_DM2 .
+
+:Patient_025 a :Patient , :AdultPatient ;
+    :hasAge 48 ;
+    :hasSymptom :Symptom_SevereHeadache , :Symptom_Fever ;
+    :hasDiagnosis :Dx_Meningitis .

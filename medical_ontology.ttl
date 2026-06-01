@@ -1,0 +1,65 @@
+@prefix :<http://www.example.org/mdes#>.
+@prefix owl:<http://www.w3.org/2002/07/owl#>.
+@prefix rdf:<http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs:<http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xsd:<http://www.w3.org/2001/XMLSchema#>.
+
+:MedicalOntology a owl:Ontology.
+
+:MedicalEntity a owl:Class.
+:Patient a owl:Class;rdfs:subClassOf :MedicalEntity.
+:AdultPatient a owl:Class;rdfs:subClassOf :Patient.
+:ElderlyPatient a owl:Class;rdfs:subClassOf :Patient.
+:Symptom a owl:Class;rdfs:subClassOf :MedicalEntity.
+:RespiratorySymptom a owl:Class;rdfs:subClassOf :Symptom.
+:CardiovascularSymptom a owl:Class;rdfs:subClassOf :Symptom.
+:GastrointestinalSymptom a owl:Class;rdfs:subClassOf :Symptom.
+:NeurologicalSymptom a owl:Class;rdfs:subClassOf :Symptom.
+:SystemicSymptom a owl:Class;rdfs:subClassOf :Symptom.
+:VitalSign a owl:Class;rdfs:subClassOf :MedicalEntity.
+:LaboratoryResult a owl:Class;rdfs:subClassOf :MedicalEntity.
+:Disease a owl:Class;rdfs:subClassOf :MedicalEntity.
+:RespiratoryDisease a owl:Class;rdfs:subClassOf :Disease.
+:CardiovascularDisease a owl:Class;rdfs:subClassOf :Disease.
+:EndocrineDisease a owl:Class;rdfs:subClassOf :Disease.
+:GastrointestinalDisease a owl:Class;rdfs:subClassOf :Disease.
+:InfectiousDisease a owl:Class;rdfs:subClassOf :Disease.
+:DiagnosticConclusion a owl:Class.
+:TreatmentRecommendation a owl:Class.
+:EscalationAlert a owl:Class;rdfs:subClassOf :TreatmentRecommendation.
+:PharmacologicalTreatment a owl:Class;rdfs:subClassOf :TreatmentRecommendation.
+:SymptomCluster a owl:Class;rdfs:subClassOf :MedicalEntity.
+
+:hasSymptom a owl:ObjectProperty;rdfs:domain :Patient;rdfs:range :Symptom.
+:hasDiagnosis a owl:ObjectProperty;rdfs:domain :Patient;rdfs:range :DiagnosticConclusion.
+:suggestsTreatment a owl:ObjectProperty;rdfs:domain :DiagnosticConclusion;rdfs:range :TreatmentRecommendation.
+:triggersEscalation a owl:ObjectProperty;rdfs:domain :DiagnosticConclusion;rdfs:range :EscalationAlert.
+:hasLaboratoryResult a owl:ObjectProperty;rdfs:domain :Patient;rdfs:range :LaboratoryResult.
+:hasVitalSign a owl:ObjectProperty;rdfs:domain :Patient;rdfs:range :VitalSign.
+:classifiesAs a owl:ObjectProperty;rdfs:domain :SymptomCluster;rdfs:range :Disease.
+:rulesOut a owl:ObjectProperty;rdfs:domain :DiagnosticConclusion;rdfs:range :Disease.
+:isComorbidWith a owl:ObjectProperty;a owl:SymmetricProperty;rdfs:domain :Disease;rdfs:range :Disease.
+:hasRiskFactor a owl:ObjectProperty;rdfs:domain :Patient;rdfs:range :MedicalEntity.
+
+:hasAge a owl:DatatypeProperty;rdfs:domain :Patient;rdfs:range xsd:integer.
+:hasFeverDegree a owl:DatatypeProperty;rdfs:range xsd:float.
+:hasSystolicBP a owl:DatatypeProperty;rdfs:range xsd:integer.
+:hasSpO2Value a owl:DatatypeProperty;rdfs:range xsd:float.
+:hasWBCCount a owl:DatatypeProperty;rdfs:range xsd:float.
+:hasGlucoseLevel a owl:DatatypeProperty;rdfs:range xsd:float.
+:hasConfidenceLevel a owl:DatatypeProperty;rdfs:range xsd:string.
+
+:Symptom_Cough a :RespiratorySymptom.
+:Symptom_Dyspnea a :RespiratorySymptom.
+:Symptom_Fever a :SystemicSymptom.
+
+:Dx_CAP_High a :DiagnosticConclusion;:hasConfidenceLevel "High";:suggestsTreatment :Tx_Amoxicillin.
+:Dx_TB_Suspect a :DiagnosticConclusion;:hasConfidenceLevel "Suspect".
+:Dx_BactMeningitis a :DiagnosticConclusion;:hasConfidenceLevel "High".
+
+:Tx_Amoxicillin a :PharmacologicalTreatment.
+:Alert_StrokeProtocol a :EscalationAlert.
+
+:Patient_001 a :AdultPatient;:hasAge 45;:hasSymptom :Symptom_Cough,:Symptom_Dyspnea,:Symptom_Fever;:hasDiagnosis :Dx_CAP_High.
+:Patient_002 a :ElderlyPatient;:hasAge 70.
+:Patient_003 a :AdultPatient;:hasAge 35;:hasSymptom :Symptom_Fever.
